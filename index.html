@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжковий Рай — Твій світ улюблених книг</title>
+    <style>
+        /* Загальні стилі */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Шапка і меню */
+        header {
+            background-color: #4a3b32;
+            color: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        nav a {
+            color: #f8f5f0;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4a373;
+        }
+
+        /* Головний екран (Hero) */
+        .hero {
+            background: linear-gradient(rgba(45, 34, 28, 0.7), rgba(45, 34, 28, 0.7)),
+                        url('https://naurok-test.nyc3.cdn.digitaloceanspaces.com/75730/images/151373_1588841963.jpg') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #d4a373;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b5835a;
+        }
+
+        /* Секції */
+        section {
+            padding: 60px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            color: #4a3b32;
+            margin-bottom: 40px;
+        }
+
+        /* Про нас */
+        .about {
+            text-align: center;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Каталог книг */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .book-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .book-card h3 {
+            color: #4a3b32;
+            margin-bottom: 8px;
+            font-size: 19px;
+        }
+
+        .book-author {
+            color: #777;
+            font-style: italic;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .book-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #b5835a;
+            margin: 15px 0;
+        }
+
+        /* Форма підписки / контакти */
+        .contact-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-box input {
+            width: 70%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            margin-right: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .contact-box button {
+            padding: 12px 25px;
+            background-color: #4a3b32;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .contact-box button:hover {
+            background-color: #6d584b;
+        }
+
+        /* Підвал */
+        footer {
+            background-color: #4a3b32;
+            color: #f8f5f0;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header>
+        <div class="logo">
+            <img src="https://images.icon-icons.com/3719/PNG/512/learning_school_study_education_book_paper_icon_230363.png" alt="Логотип Книжковий Рай">
+            <span>Книжковий Рай</span>
+        </div>
+        <nav>
+            <a href="#home">Головна</a>
+            <a href="#about">Про нас</a>
+            <a href="#catalog">Популярні книги</a>
+            <a href="#contact">Контакти</a>
+        </nav>
+    </header>
+
+    <!-- Головний екран -->
+    <div class="hero" id="home">
+        <h1>Ласкаво просимо до «Книжкового Раю»</h1>
+        <p>Відкрийте для себе світ захопливих історій, неймовірних пригод та нових знань.</p>
+        <a href="#catalog" class="btn">Обрати книгу</a>
+    </div>
+
+    <!-- Про нас -->
+    <section id="about">
+        <h2>Про нашу книгарню</h2>
+        <div class="about">
+            <p>
+                «Книжковий Рай» — це затишний простір для всіх, хто любить читати. 
+                У нас ви знайдете найсвіжіші бестселери, світову класику, фентезі, 
+                науково-популярну літературу та книги для підлітків.
+            </p>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog">
+        <h2>Популярні книги</h2>
+        <div class="books-grid">
+            <div class="book-card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRDZxocaHqOBkKSnQlwaQJTol3YZPLwDFgkjxrQioUWGiZwEmL3OKf5sJ2J_XyMF_lXx4IDsWt7vrYrpJOoGGFj2ham1PYyIAGNBf8tO54" alt="Книга 1">
+                    <h3>Популярна книга 1</h3>
+                    <div class="book-author">Автор книги</div>
+                    <p>Захоплива історія, яка подарує безліч яскравих емоцій.</p>
+                </div>
+                <div>
+                    <div class="book-price">350 грн</div>
+                    <a href="#contact" class="btn">Замовити</a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsZdvRj28jm-IW3KGSiN1Y7jM5zLmxtxDyK3i9BEeUQRAXeoahNTszZno&s=10" alt="Книга 2">
+                    <h3>Популярна книга 2</h3>
+                    <div class="book-author">Автор книги</div>
+                    <p>Незабутні пригоди та цікавий сюжет з першої сторінки.</p>
+                </div>
+                <div>
+                    <div class="book-price">290 грн</div>
+                    <a href="#contact" class="btn">Замовити</a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div>
+                    <img src="https://static.yakaboo.ua/media/catalog/product/i/m/img666_2_34.jpg" alt="Книга 3">
+                    <h3>Популярна книга 3</h3>
+                    <div class="book-author">Автор книги</div>
+                    <p>Книга, яку варто прочитати кожному любителю літератури.</p>
+                </div>
+                <div>
+                    <div class="book-price">320 грн</div>
+                    <a href="#contact" class="btn">Замовити</a>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div>
+                    <img src="https://static.yakaboo.ua/media/catalog/product/s/c/screenshot_2_22_21.jpg" alt="Книга 4">
+                    <h3>Популярна книга 4</h3>
+                    <div class="book-author">Автор книги</div>
+                    <p>Сучасний бестселер для затишного вечора з чаєм.</p>
+                </div>
+                <div>
+                    <div class="book-price">410 грн</div>
+                    <a href="#contact" class="btn">Замовити</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакти та підписка -->
+    <section id="contact">
+        <h2>Зв'яжіться з нами</h2>
+        <div class="contact-box">
+            <p style="margin-bottom: 20px;">Підпишіться на новинки, щоб першими дізнаватися про акції та нові видання!</p>
+            <form onsubmit="alert('Дякуємо за підписку!'); return false;">
+                <input type="email" placeholder="Введіть ваш email" required>
+                <button type="submit">Підписатися</button>
+            </form>
+            <p style="margin-top: 20px; font-size: 14px; color: #666;">
+                📍 м. Київ, вул. Книжкова, 12 | 📞 +38 (099) 123-45-67
+            </p>
+        </div>
+    </section>
+
+    <!-- Підвал -->
+    <footer>
+        <p>&copy; 2026 «Книжковий Рай». Усі права захищено.</p>
+    </footer>
+
+</body>
+</html>
